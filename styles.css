@@ -1,0 +1,44 @@
+/* Custom styles to complement AdminLTE */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+.car-photo {
+    width: 80px;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;
+    margin-right: 10px;
+}
+.list-group-item {
+    border: 1px solid #e9ecef;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.nav-sidebar .nav-link.bg-light {
+    background-color: #e9ecef !important;
+}
+.nav-sidebar .nav-link.text-primary {
+    color: #007bff !important;
+}
+.nav-sidebar .nav-link.text-success {
+    color: #28a745 !important;
+}
+.nav-sidebar .nav-link.text-warning {
+    color: #ffc107 !important;
+}
+.small-box {
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.small-box .inner h3 {
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+.small-box .inner p {
+    font-size: 1.1rem;
+}

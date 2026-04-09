@@ -1,0 +1,11 @@
+To: kartik@gmail.com
+Subject: Booking Cancellation - Car Rental System
+
+Hello kartik,
+
+Your booking (69c0cd2b9fe66ec1a00f3fd0) has been canceled.
+
+Car: Car
+Status: Canceled
+
+Car Rental Team

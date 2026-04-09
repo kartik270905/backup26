@@ -1,0 +1,239 @@
+// ==========================
+// CAR RENTAL - FULL MONGODB SETUP
+// Matches current PHP + MongoDB app
+// ==========================
+
+use("car_rental");
+
+// Start fresh
+db.dropDatabase();
+
+// ==========================
+// ADMINS
+// Login: admin / password123
+// ==========================
+db.admins.insertOne({
+  username: "admin",
+  password: "$2y$10$llOD.fpBmckddrU.WX3SB.ZLIig8U/eOUOUNAY4X2in3T6E0JhhOq",
+  created_at: new Date()
+});
+
+// ==========================
+// CARS
+// _id kept numeric to match your app seed style
+// ==========================
+db.cars.insertMany([
+  {
+    _id: 1,
+    brand: "Toyota",
+    model: "Camry",
+    year: 2020,
+    price_per_day: 50,
+    number_plate: "ABC123",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    is_available: true,
+    photo: "photos/car_3.jpg",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    _id: 2,
+    brand: "Honda",
+    model: "Civic",
+    year: 2019,
+    price_per_day: 45,
+    number_plate: "XYZ789",
+    transmission: "Manual",
+    fuel_type: "Petrol",
+    is_available: true,
+    photo: "photos/car_4.jpg",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    _id: 3,
+    brand: "Ford",
+    model: "Mustang",
+    year: 2021,
+    price_per_day: 100,
+    number_plate: "MUS123",
+    transmission: "Automatic",
+    fuel_type: "Petrol",
+    is_available: true,
+    photo: "photos/car_5.jpg",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    _id: 4,
+    brand: "Hyundai",
+    model: "Creta",
+    year: 2022,
+    price_per_day: 65,
+    number_plate: "CRE456",
+    transmission: "Automatic",
+    fuel_type: "Diesel",
+    is_available: true,
+    photo: "photos/car_6.jpg",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    _id: 5,
+    brand: "Mahindra",
+    model: "Thar",
+    year: 2023,
+    price_per_day: 120,
+    number_plate: "THR999",
+    transmission: "Manual",
+    fuel_type: "Diesel",
+    is_available: true,
+    photo: "photos/car_7.jpg",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    _id: 6,
+    brand: "Tata",
+    model: "Nexon EV",
+    year: 2024,
+    price_per_day: 90,
+    number_plate: "EV2024",
+    transmission: "Automatic",
+    fuel_type: "Electric",
+    is_available: true,
+    photo: "photos/car_8.jpg",
+    created_at: new Date(),
+    updated_at: null
+  }
+]);
+
+// ==========================
+// CUSTOMERS
+// Login:
+// john@example.com / password456
+// jane@example.com / password789
+// ali@example.com  / password123
+// ==========================
+db.customers.insertMany([
+  {
+    _id: 1,
+    name: "John Doe",
+    email: "john@example.com",
+    phone: "1234567890",
+    license_no: "LIC123",
+    address: "Delhi",
+    password: "$2y$10$3Gf3URKilUeRSD0gdexPteZe2CnPXp54QNhO6odcl1urjbNAs7ObG",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    _id: 2,
+    name: "Jane Smith",
+    email: "jane@example.com",
+    phone: "0987654321",
+    license_no: "LIC456",
+    address: "Mumbai",
+    password: "$2y$10$f1hji5cUqsnAZg3abW6HWOxeRV79O5iLKagSW2YTqfo0H6lvscluS",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    _id: 3,
+    name: "Ali Khan",
+    email: "ali@example.com",
+    phone: "9876501234",
+    license_no: "LIC789",
+    address: "Bangalore",
+    password: "$2y$10$llOD.fpBmckddrU.WX3SB.ZLIig8U/eOUOUNAY4X2in3T6E0JhhOq",
+    created_at: new Date(),
+    updated_at: null
+  }
+]);
+
+// ==========================
+// RENTALS
+// car_id and customer_id follow numeric IDs
+// rental _id stays default ObjectId
+// ==========================
+db.rentals.insertMany([
+  {
+    car_id: 1,
+    customer_id: 1,
+    start_date: ISODate("2026-04-10T00:00:00Z"),
+    end_date: ISODate("2026-04-13T00:00:00Z"),
+    total_cost: 150,
+    status: "active",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    car_id: 2,
+    customer_id: 2,
+    start_date: ISODate("2026-03-20T00:00:00Z"),
+    end_date: ISODate("2026-03-22T00:00:00Z"),
+    total_cost: 90,
+    status: "completed",
+    created_at: new Date(),
+    updated_at: null
+  },
+  {
+    car_id: 3,
+    customer_id: 1,
+    start_date: ISODate("2026-03-01T00:00:00Z"),
+    end_date: ISODate("2026-03-05T00:00:00Z"),
+    total_cost: 400,
+    status: "cancelled",
+    created_at: new Date(),
+    updated_at: new Date()
+  },
+  {
+    car_id: 4,
+    customer_id: 3,
+    start_date: ISODate("2026-04-15T00:00:00Z"),
+    end_date: ISODate("2026-04-18T00:00:00Z"),
+    total_cost: 195,
+    status: "paid",
+    payment_confirmed_at: new Date(),
+    created_at: new Date(),
+    updated_at: new Date()
+  }
+]);
+
+// ==========================
+// CONTACTS
+// Empty collection for contact form
+// ==========================
+db.createCollection("contacts");
+
+// ==========================
+// INDEXES
+// ==========================
+db.admins.createIndex({ username: 1 }, { unique: true });
+
+db.cars.createIndex({ number_plate: 1 }, { unique: true });
+db.cars.createIndex({ is_available: 1 });
+db.cars.createIndex({ created_at: -1 });
+
+db.customers.createIndex({ email: 1 }, { unique: true });
+db.customers.createIndex({ license_no: 1 }, { unique: true });
+db.customers.createIndex({ created_at: -1 });
+
+db.rentals.createIndex({ car_id: 1 });
+db.rentals.createIndex({ customer_id: 1 });
+db.rentals.createIndex({ status: 1 });
+db.rentals.createIndex({ created_at: -1 });
+db.rentals.createIndex({ car_id: 1, status: 1, start_date: 1, end_date: 1 });
+
+db.contacts.createIndex({ created_at: -1 });
+
+// ==========================
+// DONE
+// ==========================
+print("car_rental MongoDB database created successfully.");
+print("Admin login: admin / password123");
+print("Customer logins:");
+print("john@example.com / password456");
+print("jane@example.com / password789");
+print("ali@example.com / password123");

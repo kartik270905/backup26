@@ -1,0 +1,125 @@
+// ==========================
+// USE DATABASE
+// ==========================
+use("car_rental");
+
+// ==========================
+// CLEAN OLD DATA
+// ==========================
+db.admins.deleteMany({});
+db.cars.deleteMany({});
+db.customers.deleteMany({});
+db.rentals.deleteMany({});
+
+// ==========================
+// ADMINS
+// ==========================
+db.admins.insertOne({
+  username: "admin",
+  password: "password123",
+  created_at: new Date()
+});
+
+// ==========================
+// CARS (IMPORTANT: _id = number)
+// ==========================
+db.cars.insertMany([
+{
+  _id: 1,
+  brand: "Toyota",
+  model: "Camry",
+  year: 2020,
+  price_per_day: 50,
+  number_plate: "ABC123",
+  transmission: "Automatic",
+  fuel_type: "Petrol",
+  is_available: true,
+  photo: "photos/car_3.jpg",
+  created_at: new Date()
+},
+{
+  _id: 2,
+  brand: "Honda",
+  model: "Civic",
+  year: 2019,
+  price_per_day: 45,
+  number_plate: "XYZ789",
+  transmission: "Manual",
+  fuel_type: "Petrol",
+  is_available: true,
+  photo: "photos/car_4.jpg",
+  created_at: new Date()
+},
+{
+  _id: 3,
+  brand: "Ford",
+  model: "Mustang",
+  year: 2021,
+  price_per_day: 100,
+  number_plate: "MUS123",
+  transmission: "Automatic",
+  fuel_type: "Petrol",
+  is_available: true,
+  photo: "photos/car_5.jpg",
+  created_at: new Date()
+}
+]);
+
+// ==========================
+// CUSTOMERS (IMPORTANT: _id = number)
+// ==========================
+db.customers.insertMany([
+{
+  _id: 1,
+  name: "John Doe",
+  email: "john@example.com",
+  phone: "1234567890",
+  license_no: "LIC123",
+  address: "",
+  password: "password123",
+  created_at: new Date()
+},
+{
+  _id: 2,
+  name: "Jane Smith",
+  email: "jane@example.com",
+  phone: "0987654321",
+  license_no: "LIC456",
+  address: "Mumbai",
+  password: "password456",
+  created_at: new Date()
+}
+]);
+
+// ==========================
+// RENTALS (IMPORTANT: car_id & customer_id)
+// ==========================
+db.rentals.insertMany([
+{
+  car_id: 1,
+  customer_id: 1,
+  start_date: new Date("2023-11-01"),
+  end_date: new Date("2023-11-04"),
+  total_cost: 150,
+  status: "active",
+  created_at: new Date()
+},
+{
+  car_id: 2,
+  customer_id: 2,
+  start_date: new Date("2023-11-05"),
+  end_date: new Date("2023-11-07"),
+  total_cost: 90,
+  status: "completed",
+  created_at: new Date()
+},
+{
+  car_id: 3,
+  customer_id: 1,
+  start_date: new Date("2023-12-01"),
+  end_date: new Date("2023-12-05"),
+  total_cost: 400,
+  status: "cancelled",
+  created_at: new Date()
+}
+]);

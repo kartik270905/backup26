@@ -1,0 +1,17 @@
+To: john@example.com
+Subject: Booking Confirmation - Car Rental System
+
+
+        Hello John Doe,
+
+        Your booking has been confirmed!
+
+        Car: Ford Mustang
+        Start Date: 2025-10-31
+        End Date: 2025-11-13
+        Total Days: 13
+        Total Cost: $ 1300
+
+        Thank you for choosing our service.
+        Car Rental Team
+    

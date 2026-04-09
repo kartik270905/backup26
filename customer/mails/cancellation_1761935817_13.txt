@@ -1,0 +1,15 @@
+To: john@example.com
+Subject: Booking Cancellation - Car Rental System
+
+Hello John Doe,
+
+Your booking has been canceled.
+
+Car: Toyota Camry
+Start Date: 2025-11-01
+End Date: 2025-12-04
+Total Cost: $ 1650.00
+
+If this was a mistake, you can book again anytime.
+
+Car Rental Team

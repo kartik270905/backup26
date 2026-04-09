@@ -1,0 +1,11 @@
+To: test@example.com
+Subject: Booking Cancellation - Car Rental System
+
+Hello ABC,
+
+Your booking (69bc42b074e5b47b69069362) has been canceled.
+
+Car: HONDA TOP
+Status: Canceled
+
+Car Rental Team
